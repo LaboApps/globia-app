@@ -1539,3 +1539,10 @@ dialog::backdrop { background: rgba(1,4,9,.8); }
 .reel--thumb .reel__dot { display: none; }
 .reel .reel__play, .reel .reel__title { z-index: 2; }
 .reel .reel__title { position: relative; }
+
+/* ---- HOME HERO : reel a droite du texte ------------------- */
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 48px; align-items: center; }
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero__reel { max-width: 260px; }
+}
