@@ -262,19 +262,56 @@
 
   /* ---- REELS (lecteur YouTube charge seulement au clic) ----- */
   function initReels() {
+    var modal = null;
+    var lastFocus = null;
+
+    function closeModal() {
+      if (!modal) return;
+      modal.remove();
+      modal = null;
+      document.removeEventListener('keydown', onKey);
+      if (lastFocus) lastFocus.focus();
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') closeModal();
+    }
+
     document.querySelectorAll('.reel[data-yt]').forEach(function (card) {
       card.addEventListener('click', function (e) {
-        if (card.classList.contains('is-playing')) return;
         e.preventDefault();
+        closeModal();
+        lastFocus = card;
+
+        modal = document.createElement('div');
+        modal.className = 'reel-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-label', card.getAttribute('aria-label') || 'YouTube');
+
+        var box = document.createElement('div');
+        box.className = 'reel-modal__box';
         var frame = document.createElement('iframe');
         frame.src = 'https://www.youtube-nocookie.com/embed/' + card.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
         frame.title = card.getAttribute('aria-label') || 'YouTube';
         frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         frame.setAttribute('allowfullscreen', '');
-        card.textContent = '';
-        card.classList.add('is-playing');
-        card.removeAttribute('href');
-        card.appendChild(frame);
+        box.appendChild(frame);
+
+        var close = document.createElement('button');
+        close.className = 'reel-modal__close';
+        close.type = 'button';
+        close.setAttribute('aria-label', '✕');
+        close.textContent = '✕';
+        close.addEventListener('click', closeModal);
+
+        modal.appendChild(box);
+        modal.appendChild(close);
+        modal.addEventListener('click', function (ev) {
+          if (ev.target === modal) closeModal();
+        });
+        document.body.appendChild(modal);
+        document.addEventListener('keydown', onKey);
+        close.focus();
       });
     });
   }
