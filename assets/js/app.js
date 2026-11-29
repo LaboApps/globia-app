@@ -260,6 +260,25 @@
     });
   }
 
+  /* ---- REELS (lecteur YouTube charge seulement au clic) ----- */
+  function initReels() {
+    document.querySelectorAll('.reel[data-yt]').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (card.classList.contains('is-playing')) return;
+        e.preventDefault();
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + card.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
+        frame.title = card.getAttribute('aria-label') || 'YouTube';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.setAttribute('allowfullscreen', '');
+        card.textContent = '';
+        card.classList.add('is-playing');
+        card.removeAttribute('href');
+        card.appendChild(frame);
+      });
+    });
+  }
+
   /* ---- INIT ------------------------------------------------ */
   function init() {
     initLastUpdate();
@@ -271,6 +290,7 @@
     initContactForm();
     initReducedMotion();
     initHamburger();
+    initReels();
   }
 
   if (document.readyState === 'loading') {

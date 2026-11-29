@@ -1488,3 +1488,45 @@ dialog::backdrop { background: rgba(1,4,9,.8); }
   .hero-product__title { font-size: 36px; }
 }
 
+/* ---- REELS (Shorts YouTube, lecteur charge au clic) ------- */
+.reels-section { padding-block: clamp(40px, 5vw, 56px); border-top: 1px solid var(--border); }
+.reels-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.reel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 9 / 16;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: radial-gradient(circle at 78% 12%, rgba(63, 185, 80, 0.16), transparent 42%), var(--bg-deep);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+.reel:hover, .reel:focus-visible { border-color: var(--green); }
+.reel__dot {
+  position: absolute; top: 16px; inset-inline-end: 16px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 14px 4px rgba(63, 185, 80, 0.55);
+}
+.reel__play {
+  position: absolute; top: 50%; left: 50%;
+  width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  border: 1px solid var(--border-strong); border-radius: 50%;
+  background: var(--bg-elev);
+}
+.reel__play::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  margin: -9px 0 0 -5px;
+  border-style: solid; border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--cyan);
+}
+.reel__title { font-size: 15px; font-weight: 500; line-height: 1.35; }
+.reel.is-playing { padding: 0; }
+.reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.reels-note { margin-top: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+.reels-note a { color: var(--cyan); }
+@media (max-width: 900px) { .reels-grid { grid-template-columns: repeat(2, 1fr); } }
