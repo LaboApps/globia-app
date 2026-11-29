@@ -1572,3 +1572,9 @@ dialog::backdrop { background: rgba(1,4,9,.8); }
   background: var(--bg-elev); color: var(--ink); font-size: 16px; cursor: pointer;
 }
 .reel-modal__close:hover, .reel-modal__close:focus-visible { border-color: var(--cyan); }
+
+/* ---- APPS PAR PLATEFORME ---------------------------------- */
+.apps-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.apps-col .app-card { flex: 1; }
+.apps-platform { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--cyan); text-transform: none; }
+.keep-case { text-transform: none; }
