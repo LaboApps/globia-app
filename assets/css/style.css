@@ -1578,3 +1578,55 @@ dialog::backdrop { background: rgba(1,4,9,.8); }
 .apps-col .app-card { flex: 1; }
 .apps-platform { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--cyan); text-transform: none; }
 .keep-case { text-transform: none; }
+
+/* ---- FILTRE PAR PLATEFORME -------------------------------- */
+.platform-filter {
+  display: inline-flex; gap: 6px; padding: 6px; margin-bottom: 20px;
+  border: 1px solid var(--border-strong); border-radius: 999px; background: var(--bg-elev);
+}
+.platform-filter__btn {
+  min-width: 132px; padding: 14px 28px;
+  border: 0; border-radius: 999px; background: transparent;
+  color: var(--ink-dim); font-family: var(--font-body); font-size: 17px; font-weight: 600; cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.platform-filter__btn:hover { color: var(--ink); }
+.platform-filter__btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.platform-filter__btn.is-active { background: var(--cyan); color: var(--bg-deep); }
+.apps-col[hidden] { display: none; }
+.apps-grid-2.is-single { grid-template-columns: minmax(0, 620px); }
+
+/* ---- CARTES D'APP : actions ------------------------------- */
+.app-card-title a { color: inherit; text-decoration: none; }
+.app-card-shot a { display: block; }
+.app-card-foot--actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.app-card-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.btn-download::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 9px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg);
+}
+
+/* ---- PAGE PRODUIT : tuiles et bandeau --------------------- */
+.hero-product--expyra { background: radial-gradient(ellipse at 85% 0%, rgba(57, 197, 207, 0.10), transparent 55%); }
+.hero-product__logo--ios { border-radius: 18px; background: #fff; }
+.feature-section { padding-block: clamp(40px, 5vw, 56px); border-top: 1px solid var(--border); }
+.feature-section h2 { font-size: 32px; font-weight: 500; margin-bottom: 20px; }
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.feature-tile {
+  padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-elev);
+  transition: border-color var(--transition), transform var(--transition);
+}
+.feature-tile:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.feature-tile__num { display: block; margin-bottom: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--cyan); }
+.feature-tile h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.feature-tile p { font-size: 14px; line-height: 1.5; color: var(--ink-dim); }
+.download-band { padding-block: 32px; border-top: 1px solid var(--border); background: var(--bg-elev); }
+.download-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.download-band__text { font-family: var(--font-mono); font-size: 13px; color: var(--ink-dim); }
+@media (max-width: 720px) {
+  .platform-filter { display: flex; }
+  .platform-filter__btn { flex: 1; min-width: 0; padding: 12px 10px; font-size: 15px; }
+  .feature-section h2 { font-size: 24px; }
+}
+.btn-download { background: var(--green); border-color: var(--green); color: var(--bg-deep); font-weight: 600; }
+.btn-download:hover, .btn-download:focus-visible { background: #56d364; border-color: #56d364; color: var(--bg-deep); }

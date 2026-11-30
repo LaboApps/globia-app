@@ -316,6 +316,31 @@
     });
   }
 
+  /* ---- FILTRE PAR PLATEFORME (accueil) ---------------------- */
+  function initPlatformFilter() {
+    var buttons = document.querySelectorAll('.platform-filter__btn');
+    var cols = document.querySelectorAll('.apps-col[data-platform]');
+    var grid = document.querySelector('.apps-grid-2');
+    if (!buttons.length || !cols.length) return;
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var want = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        var shown = 0;
+        cols.forEach(function (col) {
+          var show = want === 'all' || col.getAttribute('data-platform') === want;
+          col.hidden = !show;
+          if (show) shown++;
+        });
+        if (grid) grid.classList.toggle('is-single', shown === 1);
+      });
+    });
+  }
+
   /* ---- INIT ------------------------------------------------ */
   function init() {
     initLastUpdate();
@@ -328,6 +353,7 @@
     initReducedMotion();
     initHamburger();
     initReels();
+    initPlatformFilter();
   }
 
   if (document.readyState === 'loading') {

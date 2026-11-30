@@ -117,46 +117,58 @@
           <p class="note">Two apps available: Sovara on Android, Expyra on iPhone.</p>
         </header>
 
+        <div class="platform-filter" role="group" aria-label="Filter by platform">
+          <button type="button" class="platform-filter__btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="platform-filter__btn" data-filter="android" aria-pressed="false">Android</button>
+          <button type="button" class="platform-filter__btn" data-filter="ios" aria-pressed="false"><span class="keep-case">iOS</span></button>
+        </div>
+
         <div class="apps-grid-2">
 
-          <div class="apps-col">
+          <div class="apps-col" data-platform="android">
             <p class="apps-platform">ANDROID</p>
-            <a href="/en/sovara/" class="app-card" aria-label="Sovara — view product page">
+            <article class="app-card">
             <div class="app-card-head">
               <img src="/assets/apps/sovara/logo.png" class="app-card-logo" width="44" height="44" alt="Sovara logo" loading="lazy">
               <span class="app-card-status status-live">● Available</span>
             </div>
-            <h3 class="app-card-title"><span class="sov">SOV</span><span class="ara">ARA</span></h3>
+            <h3 class="app-card-title"><a href="/en/sovara/"><span class="sov">SOV</span><span class="ara">ARA</span></a></h3>
             <p class="app-card-meta">ANDROID 12+ · 5 LANGUAGES</p>
             <p class="app-card-desc">An alert when an app accesses your mic or camera. Shows front or rear camera.</p>
             <div class="app-card-shot">
-              <img src="/assets/apps/sovara/cartes/en.png" alt="Sovara preview" width="600" height="338" loading="lazy">
+              <a href="/en/sovara/" tabindex="-1" aria-hidden="true"><img src="/assets/apps/sovara/cartes/en.png" alt="Sovara preview" width="600" height="338" loading="lazy"></a>
             </div>
-            <div class="app-card-foot">
+            <div class="app-card-foot app-card-foot--actions">
               <span class="app-card-price">free · optional Pro</span>
-              <span class="app-card-arrow">→</span>
+              <span class="app-card-actions">
+                <a class="btn-secondary" href="/en/sovara/">Learn more</a>
+                <a class="btn-primary btn-download" href="https://play.google.com/store/apps/details?id=com.sovara.app&amp;referrer=utm_source%3Dglobia.app%26utm_medium%3Dsite" target="_blank" rel="noopener noreferrer">Download · Google Play</a>
+              </span>
             </div>
-          </a>
+          </article>
           </div>
 
-          <div class="apps-col">
+          <div class="apps-col" data-platform="ios">
             <p class="apps-platform">iOS</p>
-            <a href="https://apps.apple.com/app/id6809062232" class="app-card" target="_blank" rel="noopener noreferrer" aria-label="Expyra, view on the App Store">
+            <article class="app-card">
               <div class="app-card-head">
                 <img src="/assets/apps/expyra/logo.png" class="app-card-logo" width="44" height="44" alt="Expyra logo" loading="lazy">
                 <span class="app-card-status status-live">● Available</span>
               </div>
-              <h3 class="app-card-title"><span class="ara">EXPYRA</span></h3>
+              <h3 class="app-card-title"><a href="/en/expyra/"><span class="ara">EXPYRA</span></a></h3>
               <p class="app-card-meta">IPHONE · <span class="keep-case">iOS</span> 15.5+ · 13 LANGUAGES</p>
               <p class="app-card-desc">Reminders before things expire: food, medicines, documents, warranties. Label scan, no account.</p>
               <div class="app-card-shot">
-                <img src="/assets/apps/expyra/carte.jpg" alt="Expyra preview" width="900" height="507" loading="lazy">
+                <a href="/en/expyra/" tabindex="-1" aria-hidden="true"><img src="/assets/apps/expyra/carte.jpg" alt="Expyra preview" width="900" height="507" loading="lazy"></a>
               </div>
-              <div class="app-card-foot">
-                <span class="app-card-price">free · optional Premium</span>
-                <span class="app-card-arrow">App Store ↗</span>
-              </div>
-            </a>
+              <div class="app-card-foot app-card-foot--actions">
+              <span class="app-card-price">free · optional Premium</span>
+              <span class="app-card-actions">
+                <a class="btn-secondary" href="/en/expyra/">Learn more</a>
+                <a class="btn-primary btn-download" href="https://apps.apple.com/app/id6809062232" target="_blank" rel="noopener noreferrer">Download · App Store</a>
+              </span>
+            </div>
+            </article>
           </div>
 
         </div>
@@ -247,7 +259,7 @@
         </div>
         <div class="footer-col">
           <h4>Apps</h4>
-          <ul><li><a href="/en/sovara/">Sovara · Android</a></li><li><a href="https://apps.apple.com/app/id6809062232" target="_blank" rel="noopener noreferrer">Expyra · iOS</a></li></ul>
+          <ul><li><a href="/en/sovara/">Sovara · Android</a></li><li><a href="/en/expyra/">Expyra · iOS</a></li></ul>
         </div>
         <div class="footer-col">
           <h4>Studio</h4>
